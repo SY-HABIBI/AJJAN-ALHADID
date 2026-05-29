@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عائلة عجان الحديد | Ajjan Alhadid Family - سوريا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4AF37;--dark-gold:#B8860B;--syria-red:#CE1126;--syria-green:#007A3D;--syria-black:#000;--dark-bg:#0a0a0a;--card-bg:#1a1a1a}
+body{font-family:'Cairo',sans-serif;background:var(--dark-bg);color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+.loader{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--dark-bg);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:opacity .8s,visibility .8s}
+.loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:20px;animation:pulse 1.5s infinite}
+.loader-bar{width:200px;height:4px;background:#333;border-radius:2px;overflow:hidden}
+.loader-progress{width:0%;height:100%;background:linear-gradient(90deg,var(--gold),var(--dark-gold));animation:loadProgress 2s ease forwards}
+@keyframes loadProgress{0%{width:0%}100%{width:100%}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.8}}
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;width:100%;padding:20px 50px;display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:all .4s;background:transparent}
+nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(20px);padding:15px 50px;box-shadow:0 5px 30px rgba(0,0,0,.5)}
+.nav-logo{font-size:1.8rem;font-weight:900;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:10px;animation:slideInRight 1s ease}
+.nav-logo i{font-size:2rem}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-weight:600;position:relative;padding:5px 0;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold);transition:width .3s ease}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:var(--gold)}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.85) 100%),url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1920') center/cover;animation:zoomSlow 20s infinite alternate;z-index:-1}
+@keyframes zoomSlow{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+.hero-content{z-index:1;animation:fadeInUp 1.5s ease}
+.hero-badge{display:inline-block;padding:10px 30px;background:rgba(0,122,61,.2);border:2px solid var(--syria-green);border-radius:50px;color:var(--syria-green);font-size:1rem;font-weight:700;margin-bottom:30px;animation:bounce 2s infinite;backdrop-filter:blur(10px)}
+.hero h1{font-size:5rem;font-weight:900;margin-bottom:25px;background:linear-gradient(135deg,var(--gold) 0%,#fff 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s infinite;background-size:200% auto;line-height:1.2}
+@keyframes shimmer{0%,100%{background-position:-200% center}50%{background-position:200% center}}
+.hero-flag-container{margin-bottom:40px;animation:fadeInUp 2s ease}
+.flag-syria{width:200px;height:133px;border-radius:8px;box-shadow:0 10px 40px rgba(206,17,38,.5),0 0 60px rgba(0,122,61,.3);animation:flagWave 3s ease-in-out infinite;position:relative;overflow:hidden;margin:0 auto;border:2px solid rgba(255,255,255,.1)}
+.flag-syria .stripe-green{position:absolute;top:0;left:0;width:100%;height:33.33%;background:var(--syria-green)}
+.flag-syria .stripe-white{position:absolute;top:33.33%;left:0;width:100%;height:33.33%;background:#fff;display:flex;justify-content:center;align-items:center;gap:15px}
+.flag-syria .stripe-black{position:absolute;bottom:0;left:0;width:100%;height:33.33%;background:var(--syria-black)}
+.flag-syria .star{color:var(--syria-red);font-size:28px;line-height:1;text-shadow:0 0 5px rgba(206,17,38,.5)}
+@keyframes flagWave{0%,100%{transform:rotate(-1deg) scale(1)}25%{transform:rotate(1deg) scale(1.01)}50%{transform:rotate(-.5deg) scale(1)}75%{transform:rotate(.5deg) scale(1.01)}}
+.btn-primary{padding:18px 50px;background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:#000;border:none;border-radius:50px;font-size:1.2rem;font-weight:700;cursor:pointer;transition:all .3s ease;text-decoration:none;display:inline-flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .5s}
+.btn-primary:hover::before{left:100%}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(212,175,55,.5)}
+.scroll-indicator{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.scroll-indicator i{font-size:2rem;color:var(--gold)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+section{padding:100px 50px;position:relative;z-index:1}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:15px;position:relative;display:inline-block}
+.section-title h2::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+.section-title p{color:#888;font-size:1.1rem;max-width:600px;margin:0 auto}
+.about{background:linear-gradient(180deg,var(--dark-bg) 0%,#111 100%)}
+.about-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text{animation:fadeInRight 1s ease}
+.about-text h3{font-size:2.5rem;color:var(--gold);margin-bottom:20px}
+.about-text p{color:#aaa;line-height:2;font-size:1.1rem;margin-bottom:20px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.stat-card{background:var(--card-bg);padding:25px;border-radius:15px;text-align:center;border:1px solid rgba(212,175,55,.2);transition:all .3s}
+.stat-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.stat-card i{font-size:2rem;color:var(--gold);margin-bottom:10px}
+.stat-card h4{font-size:2rem;color:#fff;font-weight:900}
+.stat-card span{color:#888;font-size:.9rem}
+.about-image{position:relative;animation:fadeInLeft 1s ease}
+.about-image img{width:100%;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform .5s}
+.about-image:hover img{transform:scale(1.02)}
+.about-image::before{content:'';position:absolute;top:-20px;right:-20px;width:100%;height:100%;border:3px solid var(--gold);border-radius:20px;z-index:-1;animation:borderRotate 10s linear infinite}
+@keyframes borderRotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+.landmarks{background:#0f0f0f}
+.landmarks-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:30px}
+.landmark-card{background:var(--card-bg);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.05);transition:all .5s ease;position:relative;cursor:pointer;text-decoration:none;display:block;color:inherit}
+.landmark-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.8) 100%);z-index:1;opacity:0;transition:opacity .3s}
+.landmark-card:hover::before{opacity:1}
+.landmark-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(212,175,55,.3);border-color:var(--gold)}
+.landmark-image{height:280px;overflow:hidden;position:relative}
+.landmark-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.landmark-card:hover .landmark-image img{transform:scale(1.1)}
+.landmark-badge{position:absolute;top:20px;right:20px;background:var(--syria-red);color:#fff;padding:5px 15px;border-radius:20px;font-size:.8rem;font-weight:700;z-index:2}
+.landmark-info{padding:25px;position:relative;z-index:2}
+.landmark-info h3{font-size:1.5rem;color:#fff;margin-bottom:10px;font-weight:700}
+.landmark-info p{color:#aaa;line-height:1.8;font-size:.95rem}
+.landmark-meta{display:flex;gap:15px;margin-top:15px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1)}
+.landmark-meta span{display:flex;align-items:center;gap:5px;color:var(--gold);font-size:.85rem}
+.landmark-link{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:8px 20px;background:rgba(212,175,55,.1);border:1px solid var(--gold);border-radius:25px;color:var(--gold);font-size:.9rem;font-weight:600;transition:all .3s}
+.landmark-link:hover{background:var(--gold);color:#000}
+.culture{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%);position:relative;overflow:hidden}
+.culture::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(212,175,55,.1) 0%,transparent 70%);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-30px) rotate(5deg)}}
+.culture-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.culture-item{background:var(--card-bg);padding:40px 25px;border-radius:20px;text-align:center;border:1px solid rgba(212,175,55,.1);transition:all .4s;position:relative;overflow:hidden}
+.culture-item::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),var(--dark-gold));transform:scaleX(0);transition:transform .4s}
+.culture-item:hover::before{transform:scaleX(1)}
+.culture-item:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 15px 40px rgba(212,175,55,.2)}
+.culture-icon{width:80px;height:80px;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(212,175,55,.05));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;color:var(--gold);transition:all .3s}
+.culture-item:hover .culture-icon{transform:rotateY(360deg);background:linear-gradient(135deg,var(--gold),var(--dark-gold));color:#000}
+.culture-item h3{font-size:1.3rem;margin-bottom:10px;color:#fff}
+.culture-item p{color:#888;font-size:.9rem;line-height:1.6}
+.gallery{background:var(--dark-bg)}
+.gallery-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}
+.gallery-item{position:relative;border-radius:15px;overflow:hidden;height:250px;cursor:pointer;transition:all .4s}
+.gallery-item:hover{transform:scale(1.03);z-index:10}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-overlay{position:absolute;bottom:0;left:0;width:100%;padding:30px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));transform:translateY(100%);transition:transform .4s}
+.gallery-item:hover .gallery-overlay{transform:translateY(0)}
+.gallery-overlay h4{color:var(--gold);font-size:1.1rem;margin-bottom:5px}
+.gallery-overlay p{color:#ccc;font-size:.85rem}
+footer{background:#050505;padding:60px 50px 30px;border-top:1px solid rgba(212,175,55,.2)}
+.footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand h3{font-size:2rem;color:var(--gold);margin-bottom:15px}
+.footer-brand p{color:#666;line-height:1.8}
+.footer-links h4{color:#fff;margin-bottom:20px;font-size:1.1rem}
+.footer-links ul{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{color:#666;text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:8px}
+.footer-links a:hover{color:var(--gold)}
+.footer-links a i{font-size:.8rem}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.05);color:#444}
+.footer-bottom .heart{color:var(--syria-red);animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.reveal{opacity:0;transform:translateY(50px);transition:all .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+@media(max-width:1024px){.about-content{grid-template-columns:1fr}.culture-grid{grid-template-columns:repeat(2,1fr)}.footer-content{grid-template-columns:1fr 1fr}.landmarks-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+@media(max-width:768px){.hero h1{font-size:2.5rem}.flag-syria{width:150px;height:100px}.flag-syria .star{font-size:22px}.nav-links{display:none}.culture-grid{grid-template-columns:1fr}.footer-content{grid-template-columns:1fr}section{padding:60px 20px}.gallery-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+.cursor{width:20px;height:20px;border:2px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:difference}
+.cursor-follower{width:40px;height:40px;background:rgba(212,175,55,.1);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .3s}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-logo">عائلة عجان الحديد</div><div class="loader-bar"><div class="loader-progress"></div></div><p style="margin-top:20px;color:#666">جاري تحميل التراث السوري...</p></div>
+<div class="cursor" id="cursor"></div><div class="cursor-follower" id="cursorFollower"></div>
+<canvas id="particles-canvas"></canvas>
+<nav id="navbar"><a href="#" class="nav-logo"><i class="fas fa-crown"></i>عائلة عجان الحديد</a><ul class="nav-links"><li><a href="#home">الرئيسية</a></li><li><a href="#about">عن العائلة</a></li><li><a href="#landmarks">معالم سوريا</a></li><li><a href="#culture">الثقافة</a></li><li><a href="#gallery">معرض الصور</a></li></ul></nav>
+<section class="hero" id="home"><div class="hero-bg"></div><div class="hero-content"><div class="hero-badge">🏛️ من أقدم الحضارات في التاريخ</div><h1>عائلة عجان الحديد</h1><div class="hero-flag-container"><div class="flag-syria"><div class="stripe-green"></div><div class="stripe-white"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><div class="stripe-black"></div></div></div><a href="#landmarks" class="btn-primary"><i class="fas fa-map-marked-alt"></i>اكتشف جمال سوريا</a></div><div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div></section>
+<section class="about" id="about"><div class="section-title reveal"><h2>عن العائلة</h2><p>تراث عريق يرتبط بأرض الشام العظيمة</p></div><div class="about-content"><div class="about-image reveal"><img src="https://kimi-web-img.moonshot.cn/img/idsb.tmgrup.com.tr/c4a716112968c54a11be514172bcb3a97c160411.jpg" alt="الجامع الأموي"></div><div class="about-text reveal"><h3>عائلة عجان الحديد</h3><p>نحن عائلة عجان الحديد، نفتخر بأصولنا السورية العريقة ونحتفي بتراث بلدنا الحبيب. سوريا، مهد الحضارات وأقدم المدن المأهولة في العالم، تحمل في طياتها آلاف السنين من التاريخ والثقافة.</p><p>من دمشق العتيقة إلى حلب الشهباء، من تدمر الأسطورية إلى الساحل السوري الخلاب، نأخذك في رحلة عبر أجمل معالم سوريا التاريخية والطبيعية.</p><div class="about-stats"><div class="stat-card"><i class="fas fa-landmark"></i><h4>6+</h4><span>مواقع تراث عالمي</span></div><div class="stat-card"><i class="fas fa-history"></i><h4>8000+</h4><span>سنة من التاريخ</span></div><div class="stat-card"><i class="fas fa-users"></i><h4>∞</h4><span>ذكريات عائلية</span></div></div></div></div></section>
+<section class="landmarks" id="landmarks"><div class="section-title reveal"><h2>أبرز معالم سوريا</h2><p>وجهات تروي قصص حضارات تعاقبت على أرض الشام</p></div><div class="landmarks-grid">
+<a href="https://whc.unesco.org/en/list/20/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/idsb.tmgrup.com.tr/c4a716112968c54a11be514172bcb3a97c160411.jpg" alt="الجامع الأموي"><span class="landmark-badge">دمشق</span></div><div class="landmark-info"><h3>الجامع الأموي الكبير</h3><p>أحد أعظم المساجد في العالم الإسلامي، يعود تاريخ بنائه إلى العهد الأموي. يتميز بقبته الذهبية وفسيفسائه الفريد.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> 705 م</span><span><i class="fas fa-map-marker-alt"></i> دمشق القديمة</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> الموقع الرسمي - اليونسكو</span></div></a>
+<a href="https://whc.unesco.org/en/list/23/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/a6ebc78b3b136cf2987138b41ce3562cfdce8576.jpg" alt="تدمر"><span class="landmark-badge">حمص</span></div><div class="landmark-info"><h3>مدينة تدمر الأثرية</h3><p>لؤلؤة الصحراء السورية، مدينة أثرية رومانية فريدة بأعمدتها الشاهقة ومعبد بعل. موقع تراث عالمي من اليونسكو.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> القرن الأول</span><span><i class="fas fa-map-marker-alt"></i> الصحراء السورية</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> الموقع الرسمي - اليونسكو</span></div></a>
+<a href="https://en.wikipedia.org/wiki/Citadel_of_Aleppo" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/wmf.imgix.net/52a4a060de5919f6bbd7fd8f8fb8fdf92a8f3f4b.jpg" alt="قلعة حلب"><span class="landmark-badge">حلب</span></div><div class="landmark-info"><h3>قلعة حلب</h3><p>حصن ضخم يتوسط مدينة حلب، يعود تاريخه إلى الألفية الثالثة قبل الميلاد. يُعتبر من أهم القلاع في العالم.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> 3000 ق.م</span><span><i class="fas fa-map-marker-alt"></i> حلب القديمة</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> ويكيبيديا - قلعة حلب</span></div></a>
+<a href="https://whc.unesco.org/en/list/1229/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/nawafir-tours.com/8e97cffe1223978a931907a3f218fc439c695eeb.jpg" alt="قلعة الحصن"><span class="landmark-badge">حمص</span></div><div class="landmark-info"><h3>قلعة الحصن (كراك دي شوفالييه)</h3><p>من أفضل القلاع المحفوظة من العصور الوسطى في العالم. بنيت في القرن الحادي عشر وتتميز بتحصيناتها الضخمة.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> القرن 11</span><span><i class="fas fa-map-marker-alt"></i> غرب حمص</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> الموقع الرسمي - اليونسكو</span></div></a>
+<a href="https://whc.unesco.org/en/list/20/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/as2.ftcdn.net/95f61f4bea7f1b94b800844e4f75e791bd30e091.jpg" alt="دمشق القديمة"><span class="landmark-badge">دمشق</span></div><div class="landmark-info"><h3>المدينة القديمة بدمشق</h3><p>أقدم مدينة مأهولة في العالم، تضم أسواقاً تاريخية مثل سوق الحميدية وبيوتاً دمشقية أصيلة ذات فناءات داخلية.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> 8000 سنة</span><span><i class="fas fa-map-marker-alt"></i> دمشق</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> الموقع الرسمي - اليونسكو</span></div></a>
+<a href="https://whc.unesco.org/en/list/22/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/www.historyhit.com/40244060517539a3b2630a5ed5c61df9ba9e7df1.jpg" alt="بصرى"><span class="landmark-badge">درعا</span></div><div class="landmark-info"><h3>مدينة بصرى الأثرية</h3><p>مدرج روماني ضخم محفور في الصخر الأسود، يُعتبر من أضخم المسارح الرومانية في العالم. يعود تاريخه للقرن الثاني الميلادي.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> القرن 2 م</span><span><i class="fas fa-map-marker-alt"></i> بصرى الشام</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> الموقع الرسمي - اليونسكو</span></div></a>
+<a href="https://www.kuriositas.com/2010/10/giant-norias-of-hama-magnificent.html" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/blogger.googleusercontent.com/e2d0b7d588e7de5fa4788858c7fd09be2f832f76.jpg" alt="نواعير حماة"><span class="landmark-badge">حماة</span></div><div class="landmark-info"><h3>نواعير حماة</h3><p>عجلات مائية عملاقة على نهر العاصي، من أقدم الآلات المائية في العالم. ترمز إلى عبقرية المهندسين السوريين عبر التاريخ.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> القرن 14 م</span><span><i class="fas fa-map-marker-alt"></i> حماة</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> معلومات عن النواعير</span></div></a>
+<a href="https://syrianguides.com/maaloula-the-last-aramaic-village-in-the-world/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/syrianguides.com/d86ae468f80276e6c9b9a3bd131abc3b7bb9e10a.jpeg" alt="معلولا"><span class="landmark-badge">ريف دمشق</span></div><div class="landmark-info"><h3>معلولا - آخر قرية آرامية</h3><p>قرية جبلية فريدة يتحدث سكانها اللغة الآرامية حتى اليوم. تضم ديرين مسيحيين أثريين على جرف صخري شاهق.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> 2000+ سنة</span><span><i class="fas fa-map-marker-alt"></i> جبال القلمون</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> دليل سوريا - معلولا</span></div></a>
+<a href="https://nawafir-tours.com/destinations/syria/cities-sites/lattakia/" target="_blank" class="landmark-card reveal"><div class="landmark-image"><img src="https://kimi-web-img.moonshot.cn/img/nawafir-tours.com/157b7f12e58a90351bdf7345b927a73796784771.jpg" alt="اللاذقية"><span class="landmark-badge">الساحل</span></div><div class="landmark-info"><h3>الساحل السوري - اللاذقية</h3><p>شواطئ البحر الأبيض المتوسط الخلابة، جبال الساحل الخضراء، وقلعة صلاح الدين الأيوبي المطلة على الوادي.</p><div class="landmark-meta"><span><i class="fas fa-calendar"></i> منذ العصور القديمة</span><span><i class="fas fa-map-marker-alt"></i> اللاذقية</span></div><span class="landmark-link"><i class="fas fa-external-link-alt"></i> Nawafir Tours - اللاذقية</span></div></a>
+</div></section>
+<section class="culture" id="culture"><div class="section-title reveal"><h2>ثقافة وهوية</h2><p>ما يميز سوريا ويجعلها فريدة بين الأمم</p></div><div class="culture-grid"><div class="culture-item reveal"><div class="culture-icon"><i class="fas fa-utensils"></i></div><h3>المطبخ السوري</h3><p>من الكبة واليبرق إلى المشاوي والفتة، مطبخ غني بالنكهات الأصيلة</p></div><div class="culture-item reveal"><div class="culture-icon"><i class="fas fa-music"></i></div><h3>الموسيقى والفن</h3><p>موشحات دمشقية وعلى الكوفية، إرث موسيقي يمتد عبر القرون</p></div><div class="culture-item reveal"><div class="culture-icon"><i class="fas fa-hands"></i></div><h3>الضيافة الشامية</h3><p>كرم أهل الشام المشهور، حيث الضيف مكرم ومرحب به دائماً</p></div><div class="culture-item reveal"><div class="culture-icon"><i class="fas fa-palette"></i></div><h3>الحرف اليدوية</h3><p>الفسيفساء والنحاسيات والمنسوجات التقليدية، فنون تتوارثها الأجيال</p></div></div></section>
+<section class="gallery" id="gallery"><div class="section-title reveal"><h2>معرض الصور</h2><p>30+ صورة توثق جمال سوريا التاريخي والطبيعي</p></div><div class="gallery-grid">
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/idsb.tmgrup.com.tr/c4a716112968c54a11be514172bcb3a97c160411.jpg" alt="الجامع الأموي"><div class="gallery-overlay"><h4>الجامع الأموي</h4><p>واجهة الجامع الأموي الكبير بدمشق</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/whc.unesco.org/140828bc631cffb6e4bd5a8fe8e32d38473d80a9.jpg" alt="الجامع الأموي الداخلي"><div class="gallery-overlay"><h4>الجامع الأموي - الفناء</h4><p>منظر داخلي للجامع الأموي الكبير</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/a6ebc78b3b136cf2987138b41ce3562cfdce8576.jpg" alt="تدمر"><div class="gallery-overlay"><h4>تدمر - قوس النصر</h4><p>الأقواس الرومانية الشاهقة في تدمر</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/19b28dc0de2c3fc15aa786b7da399d394b3565e0.jpg" alt="تدمر من الأعلى"><div class="gallery-overlay"><h4>تدمر بانوراما</h4><p>إطلالة جوية على مدينة تدمر الأثرية</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/www.youngpioneertours.com/a4457700b32c346b8fcc070726cc98f0efb7d201.jpeg" alt="معبد بعل"><div class="gallery-overlay"><h4>معبد بعل - تدمر</h4><p>الأعمدة الرومانية في معبد بعل</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/npr.brightspotcdn.com/24478e4c63afed80b3945dda4d72fbe320582d53" alt="مدرج تدمر"><div class="gallery-overlay"><h4>مدرج تدمر</h4><p>المسرح الروماني في مدينة تدمر</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/wmf.imgix.net/52a4a060de5919f6bbd7fd8f8fb8fdf92a8f3f4b.jpg" alt="قلعة حلب"><div class="gallery-overlay"><h4>قلعة حلب ليلاً</h4><p>قلعة حلب المضاءة في الليل</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/t4.ftcdn.net/b616bb89867a43da7dd075bdef8e6e7e2f6fff57.jpg" alt="قلعة حلب بانوراما"><div class="gallery-overlay"><h4>قلعة حلب - بانوراما</h4><p>منظر شامل لقلعة حلب العظيمة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/nawafir-tours.com/8e97cffe1223978a931907a3f218fc439c695eeb.jpg" alt="قلعة الحصن"><div class="gallery-overlay"><h4>قلعة الحصن</h4><p>منظر جوي للقلعة الصليبية العملاقة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/as2.ftcdn.net/95f61f4bea7f1b94b800844e4f75e791bd30e091.jpg" alt="دمشق القديمة"><div class="gallery-overlay"><h4>المدينة القديمة - دمشق</h4><p>أزقة دمشق العتيقة الضيقة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/4f85a8468a89e4c87ba5d0ecdcc989b5588716dc.jpg" alt="شارع دمشق"><div class="gallery-overlay"><h4>أزقة دمشق</h4><p>شوارع المدينة القديمة بدمشق</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/syrian-heritage.org/f5cb4effe88da423a979ec0b2aef060cf1ba8c2a.webp" alt="فسيفساء الجامع الأموي"><div class="gallery-overlay"><h4>فسيفساء الجامع الأموي</h4><p>الفسيفساء الذهبية في الجامع الأموي</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/koryogroup.com/2c18f34c91c60bbe4bb9c55b406ce2c0be166a96.jpg" alt="مدرج بصرى"><div class="gallery-overlay"><h4>مدرج بصرى الروماني</h4><p>المسرح الروماني المحفور في البازلت الأسود</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/blogger.googleusercontent.com/e2d0b7d588e7de5fa4788858c7fd09be2f832f76.jpg" alt="نواعير حماة"><div class="gallery-overlay"><h4>نواعير حماة</h4><p>العجلات المائية العملاقة على نهر العاصي</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/www.sonicwonders.org/178ad73ccb4aac949e7362250e5f30727aedefd8.jpg" alt="نواعير حماة قريبة"><div class="gallery-overlay"><h4>نواعير حماة - تفاصيل</h4><p>تفاصيل العجلة المائية الخشبية الضخمة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/syrianguides.com/d86ae468f80276e6c9b9a3bd131abc3b7bb9e10a.jpeg" alt="معلولا"><div class="gallery-overlay"><h4>معلولا</h4><p>القرية الآرامية المبنية على الجرف الصخري</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/syrianguides.com/f01870e609bea3fd91a24c3938f42133ba56de1c.jpeg" alt="دير معلولا"><div class="gallery-overlay"><h4>دير معلولا</h4><p>الدير المعلق على صخر الجبل</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/nawafir-tours.com/157b7f12e58a90351bdf7345b927a73796784771.jpg" alt="شاطئ اللاذقية"><div class="gallery-overlay"><h4>شاطئ اللاذقية</h4><p>مياه البحر الأبيض المتوسط الصافية</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/www.imtilakgroup.com/95b34e9c061b4e60c127be03f47157af4cde05f5.webp" alt="طبيعة سوريا"><div class="gallery-overlay"><h4>طبيعة سوريا</h4><p>المناظر الطبيعية الخلابة في سوريا</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/www.imtilakgroup.com/716b52e7a923a26e9a1a0f122405923524385707.webp" alt="ساحل اللاذقية"><div class="gallery-overlay"><h4>ساحل اللاذقية</h4><p>منظر بانورامي للساحل السوري</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/thearabweekly.com/97407c29c41771d019b2033600d8578921c20ef9.jpg" alt="طرطوس"><div class="gallery-overlay"><h4>ميناء طرطوس</h4><p>الميناء التاريخي على البحر المتوسط</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/archive.sana.sy/fbd73a4c6bdab3e231539f0e04bcadeec5d97d6b.jpg" alt="قلعة صلاح الدين"><div class="gallery-overlay"><h4>قلعة صلاح الدين</h4><p>القلعة الأيوبية في جبال الساحل</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/f58c3fd7dce9b3e80a5fd5da3280c788fafecdf0.jpg" alt="قلعة مصياف"><div class="gallery-overlay"><h4>قلعة مصياف</h4><p>قلعة الإسماعيليين التاريخية</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/syriaphotoguide.com/fb07687032d8fc7c8b9ab48e52239c48bc9dafb6.jpg" alt="قلعة مصياف"><div class="gallery-overlay"><h4>قلعة مصياف - واجهة</h4><p>واجهة قلعة مصياف الشامخة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/0970511afec2ffe7f83955ebd53f25d5ba71e2df.jpg" alt="المدن الميتة"><div class="gallery-overlay"><h4>المدن الميتة</h4><p>قرى بيزنطية مهجورة شمال سوريا</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/www.pravoslavie.ru/414a0e2499840d27d04db6c6650e85bc81cd592a.jpg" alt="دير سيدنايا"><div class="gallery-overlay"><h4>دير سيدنايا</h4><p>دير سيدة صيدنايا الأرثوذكسي</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/kaleela.com/0aff3b93cdc2f64754b92e678808b0172b586298.png" alt="المطبخ السوري"><div class="gallery-overlay"><h4>المطبخ السوري</h4><p>أشهى الأطباق السورية التقليدية</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/amazingfoodanddrink.com/428ab64661fc2f80a24e54abd236cb972f8e2801.jpeg" alt="أطباق سورية"><div class="gallery-overlay"><h4>مائدة سورية</h4><p>ولائم الشام الأصيلة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/damaschmagiceast.com/71fab846c0b015092a7d6a9dbe35f3ce14ba341c.webp" alt="فسيفساء سورية"><div class="gallery-overlay"><h4>فسيفساء سورية</h4><p>أقدم الفسيفساء في التاريخ</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/1b45881e4ce2a7fa90d917adc498a5efec1d746c.jpg" alt="فسيفساء"><div class="gallery-overlay"><h4>فن الفسيفساء</h4><p>تحفة فنية من الفسيفساء السورية</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/06c65ec9098668b0a4f73b1c7b091b9a07eaa8c4.jpg" alt="إيبلا"><div class="gallery-overlay"><h4>إيبلا</h4><p>قصر إيبلا الملكي - حضارة 3000 ق.م</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/cdn.britannica.com/80d2c7e4f8b60be963d3f1bf60c6132d3586c17d.jpg" alt="إيبلا"><div class="gallery-overlay"><h4>آثار إيبلا</h4><p>الحضارة السورية القديمة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/visitdamascussyria.com/045d02d6b3c8b72076db6fe48beb36e9e68123e9.jpg" alt="طبيعة سوريا"><div class="gallery-overlay"><h4>جمال الطبيعة</h4><p>المناظر الطبيعية السورية الخلابة</p></div></div>
+<div class="gallery-item reveal"><img src="https://kimi-web-img.moonshot.cn/img/syriaphotoguide.com/407c0647e491aa014bc9c72b0f69ce03e4fb93e6.jpg" alt="قلعة المضيق"><div class="gallery-overlay"><h4>قلعة المضيق</h4><p>القلعة الأثرية بالقرب من آفاميا</p></div></div>
+</div></section>
+<footer><div class="footer-content"><div class="footer-brand"><h3>عائلة عجان الحديد</h3><p>نحتفل بتراث سوريا العظيم وننقله للأجيال القادمة. من دمشق إلى حلب، من البحر إلى الصحراء، سوريا بقعة ضوء في تاريخ الإنسانية.</p></div><div class="footer-links"><h4>التنقل</h4><ul><li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li><li><a href="#about"><i class="fas fa-chevron-left"></i> عن العائلة</a></li><li><a href="#landmarks"><i class="fas fa-chevron-left"></i> المعالم</a></li><li><a href="#culture"><i class="fas fa-chevron-left"></i> الثقافة</a></li></ul></div><div class="footer-links"><h4>معالم سوريا</h4><ul><li><a href="https://whc.unesco.org/en/list/20/" target="_blank"><i class="fas fa-chevron-left"></i> دمشق القديمة - UNESCO</a></li><li><a href="https://whc.unesco.org/en/list/23/" target="_blank"><i class="fas fa-chevron-left"></i> تدمر - UNESCO</a></li><li><a href="https://en.wikipedia.org/wiki/Citadel_of_Aleppo" target="_blank"><i class="fas fa-chevron-left"></i> قلعة حلب - Wikipedia</a></li><li><a href="https://whc.unesco.org/en/list/1229/" target="_blank"><i class="fas fa-chevron-left"></i> قلعة الحصن - UNESCO</a></li><li><a href="https://whc.unesco.org/en/list/22/" target="_blank"><i class="fas fa-chevron-left"></i> بصرى - UNESCO</a></li><li><a href="https://www.kuriositas.com/2010/10/giant-norias-of-hama-magnificent.html" target="_blank"><i class="fas fa-chevron-left"></i> نواعير حماة</a></li><li><a href="https://syrianguides.com/maaloula-the-last-aramaic-village-in-the-world/" target="_blank"><i class="fas fa-chevron-left"></i> معلولا - Syria Guides</a></li><li><a href="https://nawafir-tours.com/destinations/syria/cities-sites/lattakia/" target="_blank"><i class="fas fa-chevron-left"></i> اللاذقية - Nawafir</a></li></ul></div><div class="footer-links"><h4>تواصل معنا</h4><ul><li><a href="mailto:sy@ajjanalhadid.com"><i class="fas fa-envelope"></i> sy@ajjanalhadid.com</a></li><li><a href="https://monumentsofsyria.com/" target="_blank"><i class="fas fa-globe"></i> موقع أوابد سورية</a></li><li><a href="https://www.syriaphotoguide.com" target="_blank"><i class="fas fa-camera"></i> دليل صور سوريا</a></li><li><a href="https://whc.unesco.org/en/statesparties/sy" target="_blank"><i class="fas fa-landmark"></i> مواقع UNESCO في سوريا</a></li></ul></div></div><div class="footer-bottom"><p>صنع بحب <i class="fas fa-heart heart"></i> لسوريا الحبيبة | عائلة عجان الحديد &copy; 2026</p></div></footer>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},2000)});
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{if(window.scrollY>50)navbar.classList.add('scrolled');else navbar.classList.remove('scrolled')});
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();const target=document.querySelector(this.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth',block:'start'})})});
+const revealElements=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active')})},{threshold:0.1});
+revealElements.forEach(el=>revealObserver.observe(el));
+const canvas=document.getElementById('particles-canvas');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+class Particle{constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*3+1;this.speedX=Math.random()*1-.5;this.speedY=Math.random()*1-.5;this.opacity=Math.random()*.5+.1}
+update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x>canvas.width)this.x=0;if(this.x<0)this.x=canvas.width;if(this.y>canvas.height)this.y=0;if(this.y<0)this.y=canvas.height}
+draw(){ctx.fillStyle=`rgba(212,175,55,${this.opacity})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill()}}
+function initParticles(){particles=[];for(let i=0;i<100;i++)particles.push(new Particle())}
+initParticles();
+function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});for(let i=0;i<particles.length;i++){for(let j=i;j<particles.length;j++){const dx=particles[i].x-particles[j].x;const dy=particles[i].y-particles[j].y;const distance=Math.sqrt(dx*dx+dy*dy);if(distance<100){ctx.beginPath();ctx.strokeStyle=`rgba(212,175,55,${.1*(1-distance/100)})`;ctx.lineWidth=1;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}}}requestAnimationFrame(animateParticles)}
+animateParticles();
+const cursor=document.getElementById('cursor');
+const cursorFollower=document.getElementById('cursorFollower');
+document.addEventListener('mousemove',(e)=>{cursor.style.left=e.clientX-10+'px';cursor.style.top=e.clientY-10+'px';setTimeout(()=>{cursorFollower.style.left=e.clientX-20+'px';cursorFollower.style.top=e.clientY-20+'px'},100)});
+document.querySelectorAll('a,button,.landmark-card,.culture-item,.gallery-item').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(1.5)';cursorFollower.style.transform='scale(1.5)'});el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';cursorFollower.style.transform='scale(1)'})});
+window.addEventListener('scroll',()=>{const scrolled=window.pageYOffset;const parallax=document.querySelector('.hero-bg');if(parallax)parallax.style.transform=`translateY(${scrolled*.5}px) scale(${1+scrolled*.0001})`});
+const heroTitle=document.querySelector('.hero h1');
+const text=heroTitle.textContent;
+heroTitle.textContent='';
+let i=0;
+function typeWriter(){if(i<text.length){heroTitle.textContent+=text.charAt(i);i++;setTimeout(typeWriter,100)}}
+setTimeout(typeWriter,2500);
+</script>
+</body>
+</html>
